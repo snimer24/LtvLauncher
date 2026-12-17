@@ -43,7 +43,6 @@ class _NimerDashboardState extends State<NimerDashboard> {
   List<String> _favoriteIds = List.of(nimerDefaultFavorites);
   final _settingsFocus = FocusNode(debugLabel: 'Nimer settings');
   final _homeFocus = FocusNode(debugLabel: 'Nimer Home');
-  final _bodyFocus = FocusScopeNode(debugLabel: 'Nimer content');
   final _scroll = ScrollController();
 
   @override
@@ -61,7 +60,6 @@ class _NimerDashboardState extends State<NimerDashboard> {
   void dispose() {
     _settingsFocus.dispose();
     _homeFocus.dispose();
-    _bodyFocus.dispose();
     _scroll.dispose();
     super.dispose();
   }
@@ -128,9 +126,7 @@ class _NimerDashboardState extends State<NimerDashboard> {
                   _header(scale),
                   SizedBox(height: 10 * scale),
                   Expanded(
-                    child: FocusScope(
-                      node: _bodyFocus,
-                      child: Consumer<AppsService>(builder: (context, service, _) {
+                    child: Consumer<AppsService>(builder: (context, service, _) {
                         if (!service.initialized) return const Center(child: CircularProgressIndicator());
                         final apps = service.applications.where((a) => !a.hidden && !a.packageName.startsWith('com.nimerfamily.tv')).toList();
                         switch (_page) {
@@ -141,7 +137,6 @@ class _NimerDashboardState extends State<NimerDashboard> {
                           default: return _home(nimerFavorites(apps, _favoriteIds), apps, scale);
                         }
                       }),
-                    ),
                   ),
                 ]),
               );
@@ -193,7 +188,7 @@ class _NimerDashboardState extends State<NimerDashboard> {
       padding: EdgeInsets.only(top: 4*s, bottom: 10*s),
       children: [
         SizedBox(
-          height: 208*s,
+          height: 192*s,
           child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -239,14 +234,14 @@ class _NimerDashboardState extends State<NimerDashboard> {
         if (favorites.isEmpty)
           _GlassButton(onPressed: () => _editFavorites(apps), child: const Text('Choose your favorite apps'))
         else
-          Row(children: [
+          Padding(padding: EdgeInsets.symmetric(horizontal: 4*s), child: Row(children: [
             for (var i = 0; i < favorites.length; i++) ...[
               if (i != 0) SizedBox(width: 10*s),
               Expanded(child: _AppTile(key: ValueKey(favorites[i].packageName), app: favorites[i], compact: true)),
             ],
             // Preserve approximately eight tile slots when fewer apps are installed.
             for (var i = favorites.length; i < 8; i++) Expanded(child: SizedBox(width: 10*s)),
-          ]),
+          ])),
         SizedBox(height: 19*s),
         _sectionTitle('Your entertainment', s),
         SizedBox(height: 9*s),
@@ -257,6 +252,10 @@ class _NimerDashboardState extends State<NimerDashboard> {
           SizedBox(width: 12*s),
           Expanded(child: _feature('Xbox', 'Your console and HDMI inputs', Icons.sports_esports, () => _go('Gaming'), s)),
         ]),
+        if (hasWatch && settings.showContinueWatching) ...[
+          SizedBox(height: 18*s),
+          const ContinueWatchingRow(isFirstSection: false),
+        ],
         SizedBox(height: 14*s),
         Center(child: Text('N I M E R F A M I L Y', style: TextStyle(fontSize: 9*s, color: Colors.white38, letterSpacing: 2*s))),
       ],
@@ -372,7 +371,7 @@ class _NimerDashboardState extends State<NimerDashboard> {
     ]),
     Expanded(child: GridView.builder(
       padding: EdgeInsets.all(8*s),
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 6, crossAxisSpacing: 14*s, mainAxisSpacing: 16*s, childAspectRatio: 1.45),
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 6, crossAxisSpacing: 14*s, mainAxisSpacing: 16*s, childAspectRatio: 1.25),
       itemCount: apps.length,
       itemBuilder: (_, index) => _AppTile(key: ValueKey(apps[index].packageName), app: apps[index], compact: false),
     )),
@@ -398,9 +397,9 @@ class _NimerDashboardState extends State<NimerDashboard> {
 }
 
 BoxDecoration _glassDecoration(bool focused, {bool selected = false}) => BoxDecoration(
-  color: focused ? const Color(0xFFECF3FC) : selected ? const Color(0x334A6485) : const Color(0x222C405A),
+  color: focused ? const Color(0xFF344E72) : selected ? const Color(0x664A6485) : const Color(0x222C405A),
   borderRadius: BorderRadius.circular(16),
-  border: Border.all(color: focused ? Colors.white : const Color(0x35DCE9FF), width: focused ? 2 : 1),
+  border: Border.all(color: focused ? Colors.white : const Color(0x35DCE9FF), width: 2),
   boxShadow: focused ? const [BoxShadow(color: Color(0x55000000), blurRadius: 18, offset: Offset(0, 6))] : null,
 );
 
@@ -443,8 +442,8 @@ class _GlassButtonState extends State<_GlassButton> {
           padding: widget.padding,
           decoration: _glassDecoration(_focused, selected: widget.selected),
           child: DefaultTextStyle.merge(
-            style: TextStyle(color: _focused ? const Color(0xFF101B2A) : Colors.white),
-            child: IconTheme.merge(data: IconThemeData(color: _focused ? const Color(0xFF101B2A) : Colors.white), child: widget.child),
+            style: TextStyle(color: Colors.white),
+            child: IconTheme.merge(data: IconThemeData(color: Colors.white), child: widget.child),
           ),
         ),
       ),
