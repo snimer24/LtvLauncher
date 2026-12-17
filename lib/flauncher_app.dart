@@ -80,7 +80,7 @@ class FLauncherApp extends StatelessWidget
       ],
       supportedLocales: AppLocalizations.supportedLocales,
       localeListResolutionCallback: resolveAppLocale,
-      title: 'FLauncher',
+      title: 'NimerFamily',
         theme: ThemeData(
           useMaterial3: true,
           brightness: Brightness.dark,
@@ -90,9 +90,9 @@ class FLauncherApp extends StatelessWidget
             brightness: Brightness.dark,
             primary: accentColor,
             secondary: accentColor,
-            surface: const Color(0xFF0F0F0F),
+            surface: const Color(0xFF172031),
           ),
-          cardColor: const Color(0xFF0F0F0F), // Dark surface color
+          cardColor: const Color(0xFF172031), // Dark surface color
           canvasColor: const Color(0xFF0A0A0A), // Dark background
           dialogBackgroundColor: const Color(0xFF0F0F0F),
           scaffoldBackgroundColor: const Color(0xFF0A0A0A), // Dark background

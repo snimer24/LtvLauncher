@@ -180,8 +180,8 @@ class _AppCardState extends State<AppCard> with TickerProviderStateMixin {
 
     switch (themes) {
       case 'premium':
-        borderRadius = BorderRadius.circular(16);
-        innerBorderRadius = BorderRadius.circular(14);
+        borderRadius = BorderRadius.circular(20);
+        innerBorderRadius = BorderRadius.circular(18);
         break;
       case 'glow':
         borderRadius = BorderRadius.circular(12);
@@ -242,7 +242,7 @@ class _AppCardState extends State<AppCard> with TickerProviderStateMixin {
                         builder: (context, constraints) {
                           return AnimatedContainer(
                             duration: appSelectorTransitionAnimationEnabled ? const Duration(milliseconds: 200) : Duration.zero,
-                            curve: Curves.easeOutBack,
+                            curve: Curves.easeOutCubic,
                             transformAlignment: Alignment.center,
                             transform: _scaleTransform(context, themes, constraints.maxWidth),
                             child: Material(
@@ -339,7 +339,14 @@ class _AppCardState extends State<AppCard> with TickerProviderStateMixin {
                                   if (shouldHighlight && !hideHighlightOutlineOnHomescreen) {
                                     if (themes == 'premium') {
                                       _animation.stop();
-                                      return const SizedBox();
+                                      return IgnorePointer(
+                                        child: DecoratedBox(
+                                          decoration: BoxDecoration(
+                                            borderRadius: borderRadius,
+                                            border: Border.all(color: Colors.white.withOpacity(0.85), width: 2),
+                                          ),
+                                        ),
+                                      );
                                     }
                                     if (themes == 'classic') {
                                       _animation.stop();

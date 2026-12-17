@@ -12,9 +12,10 @@ import 'daily_data_usage_widget.dart';
 import 'date_time_widget.dart';
 import 'network_widget.dart';
 import 'weather_status_bar_widget.dart';
+import 'nimer_family_tools.dart';
 
 /// Status bar height: just the 36dp icon button / pill (default toolbar is 56dp).
-const double _kStatusBarHeight = 36;
+const double _kStatusBarHeight = 44;
 
 class FocusAwareAppBar extends StatefulWidget implements PreferredSizeWidget
 {
@@ -107,6 +108,17 @@ class FocusAwareAppBarState extends State<FocusAwareAppBar>
                 icon: Icons.settings_outlined,
                 focusNode: _settingsFocusNode,
                 onPressed: () => SettingsPanel.show(context),
+              ),
+              const SizedBox(width: 8),
+              const Text('NimerFamily', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600, letterSpacing: -0.5)),
+              const SizedBox(width: 8),
+              _FocusableIconButton(
+                icon: Icons.sports_basketball,
+                onPressed: () => showDialog<void>(context: context, builder: (_) => const NimerSportsPanel()),
+              ),
+              _FocusableIconButton(
+                icon: Icons.sports_esports,
+                onPressed: () => showNimerXboxInputs(context),
               ),
               Selector<SettingsService, bool>(
                 selector: (_, settings) => settings.showInputsWidgetInStatusBar,

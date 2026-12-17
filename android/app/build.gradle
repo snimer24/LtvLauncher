@@ -63,7 +63,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.leanbitlab.ltvL"
+        applicationId "com.nimerfamily.tv"
         compileSdk 35
         minSdk 21
         targetSdk 35

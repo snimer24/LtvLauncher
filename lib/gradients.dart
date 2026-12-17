@@ -84,6 +84,17 @@ mixin FLauncherGradients {
     ),
   );
 
+  static final nimerMidnight = FLauncherGradient(
+    "9f120f89-440a-497c-aed2-cd840ed18f65",
+    "NimerFamily Midnight",
+    const LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: [Color(0xFF354D76), Color(0xFF17283F), Color(0xFF070B15)],
+      stops: [0.0, 0.48, 1.0],
+    ),
+  );
+
   static final pitchBlack = FLauncherGradient(
     "00000000-0000-0000-0000-000000000000",
     "Pitch Black",
@@ -91,6 +102,7 @@ mixin FLauncherGradients {
   );
 
   static List<FLauncherGradient> get all => [
+        nimerMidnight,
         pitchBlack,
         greatWhale,
         viciousStance,

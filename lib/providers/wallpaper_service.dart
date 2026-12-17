@@ -47,7 +47,7 @@ class WallpaperService extends ChangeNotifier {
 
   FLauncherGradient get gradient => FLauncherGradients.all.firstWhere(
         (gradient) => gradient.uuid == _settingsService.gradientUuid,
-        orElse: () => FLauncherGradients.pitchBlack,
+        orElse: () => FLauncherGradients.nimerMidnight,
       );
 
   WallpaperService(this._fLauncherChannel, this._settingsService) :
