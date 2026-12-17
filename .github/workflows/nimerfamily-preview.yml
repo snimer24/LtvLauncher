@@ -1,0 +1,65 @@
+name: NimerFamily preview APK
+
+on:
+  push:
+    branches: [custom-tv-launcher]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nimerfamily-preview
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: '21'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.5'
+      - name: Install SQLite
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y sqlite3 libsqlite3-dev
+      - name: Resolve dependencies
+        run: flutter pub get
+      - name: Generate sources
+        run: |
+          dart run build_runner build --delete-conflicting-outputs
+          flutter gen-l10n
+      - name: Test score parsing
+        run: flutter test test/nimer_score_test.dart
+      - name: Build signed preview
+        env:
+          UNIVERSAL_ONLY: 'true'
+        run: |
+          set -euo pipefail
+          password="$(openssl rand -hex 24)"
+          echo "::add-mask::$password"
+          export KEYSTORE_FILE="$RUNNER_TEMP/nimer-preview.jks"
+          export KEYSTORE_PASSWORD="$password"
+          export KEY_PASSWORD="$password"
+          export KEY_ALIAS="nimerpreview"
+          keytool -genkeypair -keystore "$KEYSTORE_FILE" -storepass "$password" -keypass "$password" -alias "$KEY_ALIAS" -keyalg RSA -keysize 2048 -validity 365 -dname "CN=NimerFamily Preview" -storetype PKCS12
+          flutter build apk --release --target-platform=android-arm,android-arm64
+          mkdir -p preview
+          apk="$(find build/app/outputs -type f \( -name 'app-release.apk' -o -name '*universal-release.apk' \) -print -quit)"
+          test -n "$apk"
+          cp "$apk" preview/NimerFamily-preview.apk
+          signer="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n 1)"
+          "$signer" verify --verbose preview/NimerFamily-preview.apk
+          sha256sum preview/NimerFamily-preview.apk > preview/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NimerFamily-preview
+          path: preview/
+          retention-days: 14
+          if-no-files-found: error
