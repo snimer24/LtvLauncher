@@ -36,7 +36,7 @@ jobs:
           dart run build_runner build --delete-conflicting-outputs
           flutter gen-l10n
       - name: Test score parsing
-        run: flutter test test/nimer_score_test.dart
+        run: flutter test test/nimer_score_test.dart test/nimer_favorites_test.dart
       - name: Build signed preview
         env:
           UNIVERSAL_ONLY: 'true'
@@ -53,13 +53,13 @@ jobs:
           mkdir -p preview
           apk="$(find build/app/outputs -type f \( -name 'app-release.apk' -o -name '*universal-release.apk' \) -print -quit)"
           test -n "$apk"
-          cp "$apk" preview/NimerFamily-preview.apk
+          cp "$apk" preview/NimerFamily-v2-preview.apk
           signer="$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n 1)"
-          "$signer" verify --verbose preview/NimerFamily-preview.apk
-          sha256sum preview/NimerFamily-preview.apk > preview/SHA256SUMS.txt
+          "$signer" verify --verbose preview/NimerFamily-v2-preview.apk
+          sha256sum preview/NimerFamily-v2-preview.apk > preview/SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: NimerFamily-preview
+          name: NimerFamily-v2-preview
           path: preview/
           retention-days: 14
           if-no-files-found: error

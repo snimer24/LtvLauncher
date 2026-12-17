@@ -93,7 +93,8 @@ class NimerScore {
 }
 
 class NimerSportsPanel extends StatefulWidget {
-  const NimerSportsPanel({super.key});
+  final bool embedded;
+  const NimerSportsPanel({super.key, this.embedded = false});
 
   @override
   State<NimerSportsPanel> createState() => _NimerSportsPanelState();
@@ -170,7 +171,7 @@ class _NimerSportsPanelState extends State<NimerSportsPanel> {
   Widget build(BuildContext context) {
     final updated = _updated;
     final scores = _scores;
-    return AlertDialog(
+    final dialog = AlertDialog(
       title: const Text('NimerFamily · Sports'),
       content: SizedBox(
         width: 560,
@@ -230,8 +231,10 @@ class _NimerSportsPanelState extends State<NimerSportsPanel> {
       ),
       actions: [
         TextButton(onPressed: _busy ? null : _load, child: const Text('Refresh')),
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Close')),
+        if (!widget.embedded) TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Close')),
       ],
     );
+    if (!widget.embedded) return dialog;
+    return Column(children: [Expanded(child: dialog.content!), Row(mainAxisAlignment: MainAxisAlignment.end, children: dialog.actions!)]);
   }
 }

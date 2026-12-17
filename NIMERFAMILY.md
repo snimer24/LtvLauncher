@@ -1,13 +1,5 @@
-# NimerFamily preview
+# NimerFamily V2 — Midnight Glass
 
-An independent GPL-3.0 Android TV launcher derived from LTvLauncher/FLauncher. The master branch and upstream launcher remain unchanged.
+GPL-3.0 launcher derived from LTvLauncher/FLauncher. V2 replaces the original homepage with four tabs: Home, Sports, Gaming and Apps. Home includes an original procedural mountain wallpaper (or custom wallpaper from settings), greeting, live clock, weather integration, up to eight editable favorites, and three entertainment shortcuts. The Apps library contains visible installed apps rather than dumping them on Home. Watch Next depends on provider access and app support. Sports uses an unofficial ESPN endpoint, refreshed every 60 seconds while open. Xbox remembers the HDMI selection; input switching depends on firmware.
 
-- Default Midnight gradient, rounded premium app tiles, smooth focus animation and NimerFamily header.
-- Sports button: NFL, NBA, MLB and NHL scoreboard with refresh every 60 seconds while open; uses an unofficial ESPN endpoint that may be delayed or unavailable. Opening this panel makes HTTPS requests to ESPN.
-- Gamepad button: choose the HDMI input connected to Xbox. The last successfully switched port is remembered and shown first. TV firmware must support input switching.
-- Continue Watching is enabled by default and requires compatible Android Watch Next providers. Weather requires configured upstream weather integration (such as Breezy Weather). Custom wallpapers and clock remain available.
-
-## Preview build
-The NimerFamily preview APK workflow produces an ARM32/ARM64 universal APK and SHA256 checksum. Download its ZIP artifact from Actions, extract it, and install the APK using ADBox. The package is `com.nimerfamily.tv`, separate from LTvLauncher and Projectivy. Each preview build uses a fresh temporary signing key; uninstall the previous NimerFamily preview before installing another, which clears its settings. A persistent signing key is needed for seamless updates.
-
-Test app launches, D-pad navigation, HDMI switching, settings, and home-button behavior before enabling the Home Button Fix. Disable Projectivy's override before enabling another launcher override; keep Google TV installed. If a problem occurs, return to the original launcher via TV settings. No system package changes are required to test this preview.
+V2 preview package: `com.nimerfamily.tv.v2`. Separate from V1, Projectivy and stock Google TV. Preview signing keys are temporary; uninstall an earlier V2 preview to install a new build if Android reports a signature conflict. Keep the stock launcher installed. Download the NimerFamily-v2-preview artifact, extract it and install the APK with ADBox. Test before changing Home Button Fix settings.

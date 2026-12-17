@@ -263,7 +263,7 @@ class SettingsService extends ChangeNotifier {
     _appLanguage = _sharedPreferences.getString(_appLanguageKey) ?? "";
     _showWeatherInStatusBar = _sharedPreferences.getBool(_showWeatherInStatusBarKey) ?? true;
     _showWeatherWarnings = _sharedPreferences.getBool(_showWeatherWarningsKey) ?? true;
-    _temperatureUnit = _sharedPreferences.getString(_temperatureUnitKey) ?? TEMPERATURE_UNIT_CELSIUS;
+    _temperatureUnit = _sharedPreferences.getString(_temperatureUnitKey) ?? TEMPERATURE_UNIT_FAHRENHEIT;
     _autoAddNewApps = _sharedPreferences.getBool(_autoAddNewAppsKey) ?? true;
     notifyListeners();
   }
